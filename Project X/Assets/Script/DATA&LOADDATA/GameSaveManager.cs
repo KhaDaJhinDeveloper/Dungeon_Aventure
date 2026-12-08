@@ -69,7 +69,7 @@ public class GameSaveManager : Singleton<GameSaveManager>
         ItemDataManager.Instance.DeleteData();
         InventoryDataManager.Instance.DeleteData();
         EventManager.Instance.TriggerEvent(NameEvent.Event_InventoryDeleteData);
-        DialogStateManager.dialogState_Instance.ResetAllStateDialog();
+        DialogStateManager.Instance.ResetAllStateDialog();
         DebugLogger.Log("All save data Deleted");
     }
     private IEnumerator LoadAllDataWhenReady()

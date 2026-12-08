@@ -8,7 +8,7 @@ public class GameControl : Singleton<GameControl>
     private int levelOfDanger = 0;
     public int LevelOfDanger { get => this.levelOfDanger;  
                                set => this.levelOfDanger = Mathf.Clamp(value, 0, this.maxDanger); }
-    private float scaleDamage = 0.0f;
+    private float scaleDamage = 0.5f;
     public float ScaleDamage { get => this.scaleDamage;
                                set => this.scaleDamage = Mathf.Clamp01(value); }
     private float density  = 0.4f;

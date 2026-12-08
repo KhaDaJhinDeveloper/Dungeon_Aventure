@@ -27,3 +27,5 @@ MonoBehaviour:
   weaponSprite: {fileID: -1342840197, guid: 41a9183b945473643a3dabbd7028a861, type: 3}
   animatorController: {fileID: 9100000, guid: 48808b73de26536438d7426bb037eff8, type: 2}
   soundWeapon: 23
+  describeWeapon: "A golden monster bone\u2014I think I should hold onto this.\nIncreases
+    damage\nSpecial effect: triggers an explosion upon impact"

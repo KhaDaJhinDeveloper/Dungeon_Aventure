@@ -1,21 +1,19 @@
 using DG.Tweening;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class ButtonNextDialog : BaseButton, IPointerEnterHandler
 {
-    private DialogManager dialogManager;
+    private DialogueGraphRunner dialogRunner;
     protected override void Start()
     {
         base.Start();
-        this.dialogManager = GameObject.FindFirstObjectByType<DialogManager>();
+        this.dialogRunner = FindFirstObjectByType<DialogueGraphRunner>();
     }
     protected override void OnClick()
     {
         base.OnClick();
-        this.dialogManager.OnNextButtonClicked();
+        this.dialogRunner.AdvanceNext();
     }
     public override void OnPointerEnter(PointerEventData eventData)
     {

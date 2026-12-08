@@ -53,13 +53,21 @@ public class ItemDropSpawn : MonoBehaviour
             int index1 = (Random.Range(0, this.weaponLegend.Length));
             GameObject itemDrop1 = ObjectPooling.Instance.GetPool(this.weaponLegend[index1]);
             if (itemDrop1 != null)
+            {
+                WeaponItem item = itemDrop1.GetComponent<WeaponItem>();
+                item?.weaponInstance.RandomDropStats();
                 AnimateDrop(itemDrop1, posDrop);
+            }
             return;
         }
         int index2 = (Random.Range(0, this.weaponNormal.Length));
         GameObject itemDrop2 = ObjectPooling.Instance.GetPool(this.weaponNormal[index2]);
         if (itemDrop2 != null)
+        {
+            WeaponItem item = itemDrop2.GetComponent<WeaponItem>();
+            item?.weaponInstance.RandomDropStats();
             AnimateDrop(itemDrop2, posDrop);
+        }
     }
     /*public void EditRateDropItem(float rate)
     {

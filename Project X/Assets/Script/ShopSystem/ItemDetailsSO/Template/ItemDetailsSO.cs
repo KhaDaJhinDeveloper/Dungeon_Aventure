@@ -13,17 +13,6 @@ public class ItemDetailsSO : ScriptableObject
     [TextArea] public string description;
 }
 
-[CreateAssetMenu(menuName = "Items/ItemDetailsDataBase")]
-public class ItemDetailsDataBase : ScriptableObject
-{
-    public ItemDetailsSO[] itemDetails;
-}
 
-[CreateAssetMenu(menuName = "Items/ItemDetailShop")]
-public class ItemDetailsShop : ScriptableObject
-{
-    public string shopID;
-    [Range(1, 6)] public int maxSlot;
-    public ItemDetailsSO[] itemList;
-}
+
 

@@ -7,6 +7,8 @@ public class DialogTriggerNPC : BaseInteraction
 {
     [SerializeField] private DialogData[] dialogDataNPC;
     private DialogManager dialogManager;
+
+    [SerializeField] private DialogueGraph[] dialogGraphs;
     private bool canDialog;
     protected override void LoadComponent()
     {
@@ -42,7 +44,7 @@ public class DialogTriggerNPC : BaseInteraction
     {
         foreach (var dialog in this.dialogDataNPC)
         {
-            bool isDialogComplated = this.dialogDataNPC != null && DialogStateManager.dialogState_Instance.IsDialogCompleted(dialog.dialogID);
+            bool isDialogComplated = this.dialogDataNPC != null && DialogStateManager.Instance.IsDialogCompleted(dialog.dialogID);
             if (!dialog.hasunlockFlag)
             {
                 if (isDialogComplated)
@@ -59,7 +61,7 @@ public class DialogTriggerNPC : BaseInteraction
             }
             else
             {     
-                if (DialogStateManager.dialogState_Instance.HasFlag(dialog.unlockFlag))
+                if (dialog.unlockFlag != null && DialogStateManager.Instance.HasFlag(dialog.unlockFlag))
                 {
                     if (!isDialogComplated)
                         this.dialogManager.StartDialogBox(dialog);

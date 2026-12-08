@@ -54,5 +54,6 @@ public enum SoundID
     //Rat
     SFX_Rat_Death,
     //Ghost
-    SFX_Ghost_Death
+    SFX_Ghost_Death,
+    SFX_Dialog_Typing
 }

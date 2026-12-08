@@ -34,3 +34,14 @@ public static class DamageTypeExtensions
         }
     }
 }
+
+public static class TierWeaponExtensions
+{
+    public static int GetTier(this float range)
+    {
+        int finalTier = 0;
+        if (range < 0.3f) return -1;
+        else if (range > 0.8f) return 1;
+        return finalTier;
+    }
+}

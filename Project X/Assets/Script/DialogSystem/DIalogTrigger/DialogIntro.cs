@@ -5,18 +5,15 @@ using UnityEngine.SceneManagement;
 
 public class DialogIntro : BaseInteraction
 {
-    [SerializeField] private NameScene _nameScene;
-    [SerializeField] private DialogData dialogData;
-    private DialogManager dialogManager;
+    [SerializeField] private DialogueGraph dialogGraph;
+    private DialogueGraphRunner dialogueGraphRunner;
     protected override void LoadComponent()
     {
-        this.dialogManager = GameObject.FindFirstObjectByType<DialogManager>();
+        this.dialogueGraphRunner = FindFirstObjectByType<DialogueGraphRunner>();
     }
     public void StartIntro()
     {
-        if (!DialogStateManager.dialogState_Instance.IsDialogCompleted(this.dialogData.dialogID))
-            this.dialogManager.StartDialogBox(this.dialogData);
-        else
-            SceneManager.LoadScene(this._nameScene.ToString());
+        if (!DialogStateManager.Instance.IsDialogCompleted(this.dialogGraph.graphID))
+            this.dialogueGraphRunner.StartDialogue(this.dialogGraph);
     }
 }

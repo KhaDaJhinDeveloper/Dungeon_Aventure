@@ -13,7 +13,7 @@ public class TextDialog : BaseText
     public void TypeWritterEffect(string text)
     {
         StartCoroutine(RunEffect(text, this.m_TextMeshProUGUI));
-    }   
+    }
     IEnumerator RunEffect(string textinput, TextMeshProUGUI textLabel)
     {
         float time = 0;

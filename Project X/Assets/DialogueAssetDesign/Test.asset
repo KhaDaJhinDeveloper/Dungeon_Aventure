@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da352c713e326c6458bef3f573dd35e1, type: 3}
+  m_Name: Test
+  m_EditorClassIdentifier: 
+  graphID: aaaa
+  entryNodeGuid: dcfc15ea-1e85-4a75-a16d-9d42a2d8e843
+  nodes:
+  - nodeGuid: 251af798-9273-4161-af00-afb981365c59
+    speakerName: 5Van
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: Khoai to
+    position: {x: 1170.4, y: 110.399994}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 
+    fallbackNodeGuid: 
+    choices:
+    - portGuid: 1d4c3810-723b-446a-9181-7c948a7ee464
+      choiceText: New Choice
+      targetNodeGuid: 62ea14e0-63a8-49ba-99a7-7690e3180ea4
+      fallbackNodeGuid: 
+      requiredFlag: {fileID: 0}
+      setFlag: {fileID: 0}
+      choiceEvent: {fileID: 0}
+  - nodeGuid: dcfc15ea-1e85-4a75-a16d-9d42a2d8e843
+    speakerName: 5Van
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: "Qu\xE2n mari \u1ED9"
+    position: {x: 60, y: 250.40001}
+    isEntryNode: 1
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 37aaefe6-d3c4-4813-904c-c47f340ad8a5
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: 37aaefe6-d3c4-4813-904c-c47f340ad8a5
+    speakerName: 5Van
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: "\xD3c ch\xF3"
+    position: {x: 430.4, y: 250.40001}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 11400000, guid: 54473176d0e7cce42889c11be7ff6118, type: 2}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 98fc3dc8-d81b-474f-9c94-d13f774a3d9a
+    fallbackNodeGuid: c20e2a7f-3d18-4aae-a759-7ca340d55fa8
+    choices: []
+  - nodeGuid: 62ea14e0-63a8-49ba-99a7-7690e3180ea4
+    speakerName: 5Van
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: 6
+    position: {x: 1540, y: 110.399994}
+    isEntryNode: 0
+    endDialogueHere: 1
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: 98fc3dc8-d81b-474f-9c94-d13f774a3d9a
+    speakerName: 5Van
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: "\u0110\u1EB9p trai"
+    position: {x: 800, y: 110.399994}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 
+    fallbackNodeGuid: 
+    choices:
+    - portGuid: af374980-1c3a-4eec-ae70-5a92377f3c86
+      choiceText: New Choice
+      targetNodeGuid: 251af798-9273-4161-af00-afb981365c59
+      fallbackNodeGuid: 
+      requiredFlag: {fileID: 0}
+      setFlag: {fileID: 0}
+      choiceEvent: {fileID: 0}
+  - nodeGuid: 0394f7ec-bf46-47d9-88e0-ff1e0287ed0d
+    speakerName: 5Van
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: "H\u1ED5ng \u0111\u1EA7u"
+    position: {x: 1182.4, y: 567.2}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 11400000, guid: 54473176d0e7cce42889c11be7ff6118, type: 2}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 4fed5529-c11d-4008-9ae9-1e9d88c4df16
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: 4fed5529-c11d-4008-9ae9-1e9d88c4df16
+    speakerName: NPC1
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: Dialogue text...
+    position: {x: 1552, y: 567.2}
+    isEntryNode: 0
+    endDialogueHere: 1
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: c20e2a7f-3d18-4aae-a759-7ca340d55fa8
+    speakerName: NPC
+    characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
+    dialogueText: ssss
+    position: {x: 812, y: 567.2}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 0394f7ec-bf46-47d9-88e0-ff1e0287ed0d
+    fallbackNodeGuid: 
+    choices: []

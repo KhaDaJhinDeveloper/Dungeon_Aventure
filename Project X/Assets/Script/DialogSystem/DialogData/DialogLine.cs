@@ -11,10 +11,12 @@ public class DialogLine
     public int nextDialogIndex = -1;
 
     [Header("Conditions")]
-    public string requiredFlag; 
-    public string setFlag;
+    public DialogFlagSO flag_Required;
+    public DialogFlagSO flag_Set;
+
 
     [Header("Event")]
+    public DialogEventSO lineEvent;
     public bool hasEvent ;
     public DialogEvent[] dialogEvents;
     public bool executeEventOnStart ;

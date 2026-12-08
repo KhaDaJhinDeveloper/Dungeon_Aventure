@@ -37,41 +37,41 @@ public class DialogManager : MonoBehaviour
 
     public void DisplayCurrentLine()
     {
-        if (this.currentDialog == null || this.currentDialogLineIndex >= this.currentDialog.dialogLines.Length)
-        {
-            EndDialogBox();
-            return;        
-        }
-        DialogLine currentLine = this.currentDialog.dialogLines[this.currentDialogLineIndex];
-        if (!string.IsNullOrEmpty(currentLine.requiredFlag) && !DialogStateManager.Instance.HasFlag(currentLine.requiredFlag))
-        {
-            this.currentDialogLineIndex++;
-            DisplayCurrentLine();
-            return;
-        }
-        if (!string.IsNullOrEmpty(currentLine.setFlag))
-        {
-            DialogStateManager.Instance.SetFlag(currentLine.setFlag);
-        }
-        if (currentLine.hasEvent && currentLine.executeEventOnStart)
-            DialogEventManager.Instance.CallDialogEvent(currentLine.dialogEvents);
-        DisplayTextDialog(currentLine);
-        ShowChoices(currentLine.choices);
+        //if (this.currentDialog == null || this.currentDialogLineIndex >= this.currentDialog.dialogLines.Length)
+        //{
+        //    EndDialogBox();
+        //    return;        
+        //}
+        //DialogLine currentLine = this.currentDialog.dialogLines[this.currentDialogLineIndex];
+        //if (!string.IsNullOrEmpty(currentLine.requiredFlag) && !DialogStateManager.Instance.HasFlag(currentLine.requiredFlag))
+        //{
+        //    this.currentDialogLineIndex++;
+        //    DisplayCurrentLine();
+        //    return;
+        //}
+        //if (!string.IsNullOrEmpty(currentLine.setFlag))
+        //{
+        //    DialogStateManager.Instance.SetFlag(currentLine.setFlag);
+        //}
+        //if (currentLine.hasEvent && currentLine.executeEventOnStart)
+        //    DialogEventManager.Instance.CallDialogEvent(currentLine.dialogEvents);
+        //DisplayTextDialog(currentLine);
+        //ShowChoices(currentLine.choices);
     }    
     public void ShowChoices(DialogChoice[] choices)
     {
-        if(choices.Length > 0) this.waitingForChoice = true;
-        this.listButtonChoices.ActiveButton(choices.Length);
-        for(int i=0; i < choices.Length; i++)
-        {
-            if (!string.IsNullOrEmpty(choices[i].requiedFlag) && !DialogStateManager.Instance.HasFlag(choices[i].requiedFlag))
-                continue;
-            TextMeshProUGUI choicesText = this.listButtonChoices.arrayButtonChoices[i].GetComponentInChildren<TextMeshProUGUI>();
-            choicesText.text = choices[i].choiceText;
-            DialogChoice choiceRef = choices[i];
-            Button choicesButton = this.listButtonChoices.arrayButtonChoices[i].GetComponent<Button>();
-            choicesButton.onClick.AddListener(() => OnChoiceSelected(choiceRef));
-        }    
+        //if(choices.Length > 0) this.waitingForChoice = true;
+        //this.listButtonChoices.ActiveButton(choices.Length);
+        //for(int i=0; i < choices.Length; i++)
+        //{
+        //    if (!string.IsNullOrEmpty(choices[i].requiedFlag) && !DialogStateManager.Instance.HasFlag(choices[i].requiedFlag))
+        //        continue;
+        //    TextMeshProUGUI choicesText = this.listButtonChoices.arrayButtonChoices[i].GetComponentInChildren<TextMeshProUGUI>();
+        //    choicesText.text = choices[i].choiceText;
+        //    DialogChoice choiceRef = choices[i];
+        //    Button choicesButton = this.listButtonChoices.arrayButtonChoices[i].GetComponent<Button>();
+        //    choicesButton.onClick.AddListener(() => OnChoiceSelected(choiceRef));
+        //}    
     }
     public void CompleteCurrentLine()
     {
@@ -100,18 +100,18 @@ public class DialogManager : MonoBehaviour
     }
     public void OnChoiceSelected(DialogChoice choice)
     {
-        this.waitingForChoice = false;
-        if(!string.IsNullOrEmpty(choice.setFlag))
-        {
-            DialogStateManager.Instance.SetFlag(choice.setFlag);
-        }
-        if(choice.nextDialogIndex >= 0)
-        {
-            this.currentDialogLineIndex = choice.nextDialogIndex;
-            this.listButtonChoices.HideButton();
-            DisplayCurrentLine();
-        }
-        else EndDialogBox();
+        //this.waitingForChoice = false;
+        //if(!string.IsNullOrEmpty(choice.setFlag))
+        //{
+        //    DialogStateManager.Instance.SetFlag(choice.setFlag);
+        //}
+        //if(choice.nextDialogIndex >= 0)
+        //{
+        //    this.currentDialogLineIndex = choice.nextDialogIndex;
+        //    this.listButtonChoices.HideButton();
+        //    DisplayCurrentLine();
+        //}
+        //else EndDialogBox();
     }
     public void EndDialogBox()
     {

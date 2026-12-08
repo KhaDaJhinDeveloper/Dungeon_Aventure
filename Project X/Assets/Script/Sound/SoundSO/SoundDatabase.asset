@@ -83,6 +83,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 9bcb9cabe4121bd4291ea067955c2024, type: 3}
   - soundID: 38
     clip: {fileID: 8300000, guid: e719a3d8c53d769409d633be431d0b2f, type: 3}
+  - soundID: 39
+    clip: {fileID: 8300000, guid: 8475c2aa9dd1b834ea05de858b7faeb9, type: 3}
   mapSounds:
   - sceneID: 2
     soundID: 2

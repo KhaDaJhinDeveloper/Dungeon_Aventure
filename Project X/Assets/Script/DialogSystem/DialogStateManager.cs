@@ -4,15 +4,10 @@ using UnityEngine;
 
 public class DialogStateManager : Singleton<DialogStateManager>
 {
-    public static DialogStateManager dialogState_Instance;
     public HashSet<string> completedDialogs = new HashSet<string>();
     public Dictionary<string, bool> dialogFlags = new Dictionary<string, bool>();
     public Dictionary<string, int> dialogProgress = new Dictionary<string, int>();
     public DialogSaveData dialogSaveData = new DialogSaveData();
-    protected override void Awake()
-    {
-        dialogState_Instance = this;
-    }
     public void Start()
     {
         LoadDialogState();
@@ -25,10 +20,7 @@ public class DialogStateManager : Singleton<DialogStateManager>
             SaveDialogState();
         }    
     }
-    public bool IsDialogCompleted(string dialogID)
-    {
-        return this.completedDialogs.Contains(dialogID);
-    }
+    public bool IsDialogCompleted(string dialogID) =>this.completedDialogs.Contains(dialogID);
     public void UpdateProgress(string dialogId, int value)
     {
         this.dialogProgress[dialogId] = value;
@@ -42,9 +34,20 @@ public class DialogStateManager : Singleton<DialogStateManager>
             SaveDialogState();
         }    
     }    
-    public bool HasFlag(string flagName)
+    public void SetFlag(DialogFlagSO flag, bool value = true)
     {
-        return this.dialogFlags.ContainsKey(flagName) && this.dialogFlags[flagName];
+        if (flag != null)
+        {
+            string key = !string.IsNullOrEmpty(flag.flagName) ? flag.flagName : flag.name;
+            SetFlag(key, value);
+        }
+    }
+    public bool HasFlag(string flagName) => this.dialogFlags.ContainsKey(flagName) && this.dialogFlags[flagName];
+    public bool HasFlag(DialogFlagSO flag)
+    {
+        if (flag == null) return true;
+        string key = !string.IsNullOrEmpty(flag.flagName) ? flag.flagName : flag.name;
+        return HasFlag(key);
     }
     public int GetCurrentLine(string dialogID)
     {

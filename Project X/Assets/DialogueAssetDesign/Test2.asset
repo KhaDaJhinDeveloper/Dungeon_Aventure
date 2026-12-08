@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da352c713e326c6458bef3f573dd35e1, type: 3}
+  m_Name: Test2
+  m_EditorClassIdentifier: 
+  graphID: ss
+  entryNodeGuid: 7b0bd37e-b086-4ebf-ab29-eadf77880d9c
+  nodes:
+  - nodeGuid: 7b0bd37e-b086-4ebf-ab29-eadf77880d9c
+    speakerName: Start
+    dialogueText: Start conversation
+    position: {x: 50.4, y: 200}
+    isEntryNode: 1
+    endDialogueHere: 0
+    requiredFlag: 
+    setFlag: 
+    nextNodeGuid: 
+    choices: []

@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.Security;
 using UnityEngine;
 [CreateAssetMenu(menuName = "Weapon/WeaponData")]
 public class WeaponData : ScriptableObject
@@ -22,4 +21,5 @@ public class WeaponData : ScriptableObject
     public Sprite weaponSprite;
     public RuntimeAnimatorController animatorController;
     public SoundID soundWeapon;
+    [TextArea]public string describeWeapon;
 }

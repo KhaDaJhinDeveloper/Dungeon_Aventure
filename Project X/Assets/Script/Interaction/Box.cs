@@ -36,7 +36,7 @@ public class Box : BaseInteraction
         base.OnTriggerExit2D(collision);
         if (collision.gameObject.CompareTag(TagManager.TAG_PLAYER))
         {
-            EventManager.Instance.TriggerEvent(NameEvent.Event_HiddenButtonTrigger);
+            EventManager.Instance?.TriggerEvent(NameEvent.Event_HiddenButtonTrigger);
             this.canOpen = false;
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine;
 public class WeaponItem : MonoBehaviour
 {
     #region Input
-    [SerializeField] private WeaponData weaponData;
+    [SerializeField] public WeaponData weaponData;
     public WeaponInstance weaponInstance {  get; private set; }
     public KeyPool Key;
     #endregion
@@ -35,6 +35,7 @@ public class WeaponItem : MonoBehaviour
         if (collision.gameObject.CompareTag(TagManager.TAG_PLAYER))
         {
             this.canLoot = true;
+            EventManager.Instance?.TriggerEvent(NameEvent.Event_ShowInfoWeapon, this, this.transform);
             EventManager.Instance?.TriggerEvent(NameEvent.Event_ShowButtonTrigger);
         }
     }
@@ -43,6 +44,7 @@ public class WeaponItem : MonoBehaviour
         if (collision.gameObject.CompareTag(TagManager.TAG_PLAYER))
         {
             this.canLoot = false;
+            EventManager.Instance?.TriggerEvent(NameEvent.Event_HideInfoWeapon);
             EventManager.Instance?.TriggerEvent(NameEvent.Event_HiddenButtonTrigger);
         }
     }

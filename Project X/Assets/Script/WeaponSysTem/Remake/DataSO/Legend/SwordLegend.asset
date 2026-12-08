@@ -27,3 +27,9 @@ MonoBehaviour:
   weaponSprite: {fileID: 1747920004, guid: 41a9183b945473643a3dabbd7028a861, type: 3}
   animatorController: {fileID: 9100000, guid: 764fb36aed7ddd545a3f09f17f8c5e11, type: 2}
   soundWeapon: 9
+  describeWeapon: 'A golden sword that leaves a trail of fire with every swing
+
+    Increased
+    damage
+
+    Special effects: Faster attacks, wider range'

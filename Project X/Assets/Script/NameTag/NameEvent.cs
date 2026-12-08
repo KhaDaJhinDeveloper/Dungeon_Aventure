@@ -52,13 +52,16 @@ public class NameEvent
     //-------CRAFTING
         public const string Event_LoadSlotsMaterialUI = "LoadSlotsMaterialUI";
         public const string Event_LoadSlotResultlUI = "Event_LoadSlotResultlUI";
+    //-------INFOWEAPON
+        public const string Event_ShowInfoWeapon = "Event_ShowInfoWeapon";
+        public const string Event_HideInfoWeapon = "Event_HideInfoWeapon";
     #endregion
     //--------SOUND
 
 
     #region LOGIC
     //-------INVENTORY
-        public const string Event_InventorySaveData = "InventorySaveData";
+    public const string Event_InventorySaveData = "InventorySaveData";
         public const string Event_InventoryLoadData = "InventoryLoadData";
         public const string Event_InventoryDeleteData = "InventoryDeleteData";
         public const string Event_Inventory_UseItem = "InventoryUseItem";

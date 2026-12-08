@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FoxDialog_01
   m_EditorClassIdentifier: 
   characterSprite: {fileID: -1151897558160835182, guid: 77e10ac2788ac2344a2e56af6b2b03a8, type: 3}
-  unlockFlag: 
+  unlockFlag: {fileID: 0}
   characterName: Fox_NPC
   dialogID: FOX_DIALOG_01
   dialogLines:
@@ -21,25 +21,26 @@ MonoBehaviour:
     hasChoice: 0
     choices: []
     nextDialogIndex: -1
-    requiredFlag: 
-    setFlag: 
+    flag_Required: {fileID: 0}
+    flag_Set: {fileID: 0}
     hasEvent: 0
-    dialogEvents: []
+    dialogEvents:
+    - eventType: 0
     executeEventOnStart: 0
   - dialogText: line02
     hasChoice: 1
     choices:
     - choiceText: case01
-      requiedFlag: 
-      setFlag: test05
+      flag_Required: {fileID: 0}
+      flag_Set: {fileID: 0}
       nextDialogIndex: 2
     - choiceText: case02
-      requiedFlag: 
-      setFlag: 
+      flag_Required: {fileID: 0}
+      flag_Set: {fileID: 0}
       nextDialogIndex: 3
     nextDialogIndex: -1
-    requiredFlag: 
-    setFlag: 
+    flag_Required: {fileID: 0}
+    flag_Set: {fileID: 0}
     hasEvent: 0
     dialogEvents: []
     executeEventOnStart: 0
@@ -47,8 +48,8 @@ MonoBehaviour:
     hasChoice: 0
     choices: []
     nextDialogIndex: -1
-    requiredFlag: 
-    setFlag: 
+    flag_Required: {fileID: 0}
+    flag_Set: {fileID: 0}
     hasEvent: 0
     dialogEvents: []
     executeEventOnStart: 0
@@ -56,9 +57,19 @@ MonoBehaviour:
     hasChoice: 0
     choices: []
     nextDialogIndex: -1
-    requiredFlag: 
-    setFlag: 
+    flag_Required: {fileID: 0}
+    flag_Set: {fileID: 0}
     hasEvent: 0
     dialogEvents: []
     executeEventOnStart: 0
+  - dialogText: line04
+    hasChoice: 0
+    choices: []
+    nextDialogIndex: -1
+    flag_Required: {fileID: 0}
+    flag_Set: {fileID: 0}
+    hasEvent: 0
+    dialogEvents: []
+    executeEventOnStart: 0
+  hasunlockFlag: 0
   canRepeat: 0

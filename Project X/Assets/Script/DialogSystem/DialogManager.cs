@@ -19,7 +19,6 @@ public class DialogManager : MonoBehaviour
     void Start()
     {
         this.listButtonChoices = GetComponentInChildren<ListButtonChoices>();
-        DialogStateManager.Instance.LoadDialogState();
         CloseDialogBox();
     }
     private void Update()

@@ -1,0 +1,53 @@
+{
+    "InventoryslotsData": [
+        {
+            "nameItem": "PebbleStone",
+            "typeData": 1,
+            "keyPool": 25,
+            "quantity": 1
+        },
+        {
+            "nameItem": "FoodApple",
+            "typeData": 0,
+            "keyPool": 13,
+            "quantity": 1
+        },
+        {
+            "nameItem": "DarkMana",
+            "typeData": 0,
+            "keyPool": 61,
+            "quantity": 1
+        },
+        {
+            "nameItem": "FoodAppleRotten",
+            "typeData": 0,
+            "keyPool": 14,
+            "quantity": 5
+        },
+        {
+            "nameItem": "FoodAppleRotten",
+            "typeData": 0,
+            "keyPool": 14,
+            "quantity": 2
+        },
+        {
+            "nameItem": "Torch",
+            "typeData": 1,
+            "keyPool": 26,
+            "quantity": 5
+        },
+        {
+            "nameItem": "Torch",
+            "typeData": 1,
+            "keyPool": 26,
+            "quantity": 2
+        }
+    ],
+    "craftingSlots": [],
+    "resultSlot": {
+        "nameItem": "",
+        "typeData": 0,
+        "keyPool": 0,
+        "quantity": 0
+    }
+}

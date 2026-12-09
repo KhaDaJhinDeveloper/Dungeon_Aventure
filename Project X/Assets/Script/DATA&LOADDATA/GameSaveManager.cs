@@ -22,6 +22,7 @@ public class GameSaveManager : Singleton<GameSaveManager>
         GameSceneStateManager.Instance.SaveData();
         DungeonDataManager.Instance.SaveData();
         EnemiesDataManager.Instance.SaveData();
+        DialogStateSaveLoad.Instance.SaveData();
         ItemDataManager.Instance.SaveData();
         EventManager.Instance.TriggerEvent(NameEvent.Event_InventorySaveData);
         DebugLogger.Log("All game data Saved");
@@ -34,6 +35,7 @@ public class GameSaveManager : Singleton<GameSaveManager>
         GameStateCoinManager.Instance.LoadData();
         GameStateTimerManager.Instance.LoadData();
         InventoryDataManager.Instance.LoadData();
+        DialogStateSaveLoad.Instance.LoadData();
         string currentSceneName = SceneManager.GetActiveScene().name;
         EnemiesDataManager.Instance.LoadData();
         ItemDataManager.Instance.LoadData();
@@ -48,6 +50,7 @@ public class GameSaveManager : Singleton<GameSaveManager>
         WeaponsSaveLoad.Instance.SaveData();
         GameStateCoinManager.Instance.SaveData();
         InventoryDataManager.Instance.SaveData();
+        DialogStateSaveLoad.Instance.SaveData();
         ItemDataManager.Instance.DeleteData();
         EventManager.Instance.TriggerEvent(NameEvent.Event_InventorySaveData);
         DebugLogger.Log("All game data Saved When Play");
@@ -69,7 +72,7 @@ public class GameSaveManager : Singleton<GameSaveManager>
         ItemDataManager.Instance.DeleteData();
         InventoryDataManager.Instance.DeleteData();
         EventManager.Instance.TriggerEvent(NameEvent.Event_InventoryDeleteData);
-        DialogStateManager.Instance.ResetAllStateDialog();
+        DialogStateSaveLoad.Instance.DeleteData();
         DebugLogger.Log("All save data Deleted");
     }
     private IEnumerator LoadAllDataWhenReady()

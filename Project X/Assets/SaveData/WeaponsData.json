@@ -1,0 +1,32 @@
+{
+    "weaponSlotLeft": {
+        "weaponID": "Axe",
+        "weaponName": "Axe ",
+        "mainDamage": 12,
+        "physicDamage": 12,
+        "magicDamage": 0,
+        "trueDamage": 0,
+        "mixDamage": 0,
+        "level": 0
+    },
+    "weaponSlotRight": {
+        "weaponID": "",
+        "weaponName": "",
+        "mainDamage": 0,
+        "physicDamage": 0,
+        "magicDamage": 0,
+        "trueDamage": 0,
+        "mixDamage": 0,
+        "level": 0
+    },
+    "weaponReserve": {
+        "weaponID": "",
+        "weaponName": "",
+        "mainDamage": 0,
+        "physicDamage": 0,
+        "magicDamage": 0,
+        "trueDamage": 0,
+        "mixDamage": 0,
+        "level": 0
+    }
+}

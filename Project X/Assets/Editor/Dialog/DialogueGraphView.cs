@@ -21,6 +21,22 @@ public class DialogueGraphView : GraphView
 
         // 3. Cho phép kéo giãn toàn màn hình
         style.flexGrow = 1;
+
+        // Khôi phục node nếu người chơi xóa 1 Group đang ở trạng thái thu gọn
+        graphViewChanged += change =>
+        {
+            if (change.elementsToRemove != null)
+            {
+                foreach (var elem in change.elementsToRemove)
+                {
+                    if (elem is DialogueGroupView group)
+                    {
+                        group.RestoreHiddenNodesOnDelete();
+                    }
+                }
+            }
+            return change;
+        };
     }
 
     public override List<Port> GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)
@@ -53,6 +69,95 @@ public class DialogueGraphView : GraphView
         {
             CreateDialogueNode("Start", "Start of conversation", mousePos, true);
         });
+
+        evt.menu.AppendSeparator();
+
+        var selectedNodes = selection.OfType<DialogueNodeView>().ToList();
+        if (selectedNodes.Count > 0)
+        {
+            evt.menu.AppendAction($"Group Selected Nodes ({selectedNodes.Count})", action =>
+            {
+                GroupSelectedNodes();
+            });
+
+            var groups = graphElements.ToList().OfType<DialogueGroupView>().ToList();
+            var groupedSelected = selectedNodes.Where(n => groups.Any(g => g.ContainsElement(n))).ToList();
+            if (groupedSelected.Count > 0)
+            {
+                evt.menu.AppendAction($"Remove from Group ({groupedSelected.Count})", action =>
+                {
+                    RemoveSelectedNodesFromGroup();
+                });
+            }
+        }
+
+        evt.menu.AppendAction("Create Empty Group", action =>
+        {
+            CreateGroup("New Group", mousePos);
+        });
+    }
+
+    public DialogueGroupView CreateGroup(string title, Vector2 position, List<DialogueNodeView> nodesToGroup = null, string guid = null, bool isCollapsed = false)
+    {
+        DialogueGroupView group = new DialogueGroupView();
+        if (!string.IsNullOrEmpty(guid))
+        {
+            group.GUID = guid;
+        }
+        group.title = string.IsNullOrEmpty(title) ? "New Group" : title;
+        group.SetPosition(new Rect(position, Vector2.zero));
+        AddElement(group);
+
+        if (nodesToGroup != null)
+        {
+            foreach (var node in nodesToGroup)
+            {
+                if (node != null)
+                {
+                    group.AddElement(node);
+                }
+            }
+        }
+
+        if (isCollapsed)
+        {
+            group.SetCollapsed(true);
+        }
+
+        return group;
+    }
+
+    public void GroupSelectedNodes(string groupTitle = "New Group")
+    {
+        var selectedNodes = selection.OfType<DialogueNodeView>().ToList();
+        if (selectedNodes.Count == 0) return;
+
+        Vector2 avgPos = Vector2.zero;
+        foreach (var n in selectedNodes)
+        {
+            avgPos += n.GetPosition().position;
+        }
+        avgPos /= selectedNodes.Count;
+
+        CreateGroup(groupTitle, avgPos - new Vector2(20, 40), selectedNodes);
+    }
+
+    public void RemoveSelectedNodesFromGroup()
+    {
+        var selectedNodes = selection.OfType<DialogueNodeView>().ToList();
+        if (selectedNodes.Count == 0) return;
+
+        var groups = graphElements.ToList().OfType<DialogueGroupView>().ToList();
+        foreach (var node in selectedNodes)
+        {
+            foreach (var group in groups)
+            {
+                if (group.ContainsElement(node))
+                {
+                    group.RemoveElement(node);
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -93,10 +198,18 @@ public class DialogueGraphView : GraphView
 
     public void ClearGraph()
     {
+        DialogueGroupView.ClearPortOverrides();
+
         // Xóa tất cả các đường dây nối (Edges)
         foreach (var edge in edges.ToList())
         {
             RemoveElement(edge);
+        }
+
+        // Xóa tất cả các group
+        foreach (var group in graphElements.ToList().OfType<Group>())
+        {
+            RemoveElement(group);
         }
 
         // Xóa tất cả các node

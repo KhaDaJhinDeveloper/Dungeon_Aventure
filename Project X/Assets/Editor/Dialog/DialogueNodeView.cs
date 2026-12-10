@@ -32,6 +32,7 @@ public class DialogueNodeView : Node
     private ObjectField setFlagField;
     private Toggle endToggle;
     private Image avatarPreview;
+    private ScrollView textScrollView;
 
     public class ChoicePortEntry
     {
@@ -55,6 +56,7 @@ public class DialogueNodeView : Node
         title = isEntry ? "★ Entry Node" : (!string.IsNullOrEmpty(SpeakerName) ? $"💬 {SpeakerName}" : "💬 Dialogue Node");
         UpdateNodeVisualState();
 
+        style.width = 290;
         style.minWidth = 290;
         style.borderTopLeftRadius = 8;
         style.borderTopRightRadius = 8;
@@ -128,12 +130,31 @@ public class DialogueNodeView : Node
         customContainer.Add(avatarPreview);
         UpdateAvatarPreview();
 
-        // Dialogue Text Area
-        TextField dialogueField = new TextField("Text:") { multiline = true, value = DialogueText };
-        dialogueField.style.minHeight = 45;
+        // Dialogue Text Area (có thanh trượt khi text dài)
+        Label textLabel = new Label("Text:");
+        textLabel.style.marginTop = 4;
+        textLabel.style.marginBottom = 2;
+        customContainer.Add(textLabel);
+
+        textScrollView = new ScrollView(ScrollViewMode.Vertical);
+        textScrollView.style.height = 75;
+        textScrollView.style.maxHeight = 75;
+        textScrollView.style.minHeight = 45;
+        textScrollView.style.flexShrink = 0;
+        textScrollView.style.marginBottom = 4;
+        textScrollView.style.backgroundColor = new StyleColor(new Color(0.14f, 0.14f, 0.14f));
+        textScrollView.style.borderTopLeftRadius = 4;
+        textScrollView.style.borderTopRightRadius = 4;
+        textScrollView.style.borderBottomLeftRadius = 4;
+        textScrollView.style.borderBottomRightRadius = 4;
+
+        TextField dialogueField = new TextField { multiline = true, value = DialogueText };
+        dialogueField.style.minHeight = 40;
+        dialogueField.style.flexGrow = 0;
         dialogueField.style.whiteSpace = WhiteSpace.Normal;
         dialogueField.RegisterValueChangedCallback(evt => { DialogueText = evt.newValue; });
-        customContainer.Add(dialogueField);
+        textScrollView.Add(dialogueField);
+        customContainer.Add(textScrollView);
 
         // Line Event (Sự kiện kích hoạt khi chuyển tới dòng này)
         lineEventField = new ObjectField("Line Event:")
@@ -194,8 +215,80 @@ public class DialogueNodeView : Node
 
         extensionContainer.Add(choiceFoldout);
 
+        AddResizeHandle();
+
         RefreshExpandedState();
         RefreshPorts();
+    }
+
+    private void AddResizeHandle()
+    {
+        Label resizeHandle = new Label("◢");
+        resizeHandle.tooltip = "Kéo để phóng to / thu nhỏ Node";
+        resizeHandle.style.position = Position.Absolute;
+        resizeHandle.style.right = 2;
+        resizeHandle.style.bottom = 0;
+        resizeHandle.style.width = 16;
+        resizeHandle.style.height = 16;
+        resizeHandle.style.fontSize = 11;
+        resizeHandle.style.unityTextAlign = TextAnchor.LowerRight;
+        resizeHandle.style.color = new StyleColor(new Color(0.7f, 0.7f, 0.7f, 0.8f));
+
+        bool isResizing = false;
+        Vector2 startPointerPos = Vector2.zero;
+        float startWidth = 290f;
+        float startTextHeight = 75f;
+
+        // Chặn SelectionDragger của GraphView bắt sự kiện chuột khi bấm vào góc resize
+        resizeHandle.RegisterCallback<MouseDownEvent>(evt =>
+        {
+            if (evt.button == 0) evt.StopPropagation();
+        });
+
+        resizeHandle.RegisterCallback<PointerDownEvent>(evt =>
+        {
+            if (evt.button != 0) return;
+            isResizing = true;
+            startPointerPos = evt.position;
+            startWidth = resolvedStyle.width > 0 ? resolvedStyle.width : 290f;
+            startTextHeight = textScrollView != null && textScrollView.resolvedStyle.height > 0
+                ? textScrollView.resolvedStyle.height
+                : 75f;
+            resizeHandle.CapturePointer(evt.pointerId);
+            evt.StopPropagation();
+        });
+
+        resizeHandle.RegisterCallback<PointerMoveEvent>(evt =>
+        {
+            if (!isResizing || !resizeHandle.HasPointerCapture(evt.pointerId)) return;
+
+            var graph = GetFirstAncestorOfType<GraphView>();
+            float zoomScale = graph != null && graph.viewTransform.scale.x > 0.01f ? graph.viewTransform.scale.x : 1f;
+            Vector2 delta = ((Vector2)evt.position - startPointerPos) / zoomScale;
+
+            style.width = Mathf.Max(290f, startWidth + delta.x);
+            if (textScrollView != null)
+            {
+                float newHeight = Mathf.Max(45f, startTextHeight + delta.y);
+                textScrollView.style.height = newHeight;
+                textScrollView.style.maxHeight = newHeight;
+            }
+
+            evt.StopPropagation();
+        });
+
+        resizeHandle.RegisterCallback<PointerUpEvent>(evt =>
+        {
+            if (!isResizing) return;
+            isResizing = false;
+            if (resizeHandle.HasPointerCapture(evt.pointerId))
+            {
+                resizeHandle.ReleasePointer(evt.pointerId);
+            }
+            evt.StopPropagation();
+        });
+
+        mainContainer.Add(resizeHandle);
     }
 
     public void SetCharacterSprite(Sprite sprite)

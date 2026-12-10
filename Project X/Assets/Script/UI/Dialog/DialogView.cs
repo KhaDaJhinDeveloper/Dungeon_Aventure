@@ -11,6 +11,7 @@ public class DialogView : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textNameCharacter;
     [SerializeField] private TextMeshProUGUI textDialog;
     [SerializeField] private Button[] choices;
+    [SerializeField] private Button buttonNextDialog;
     private DialogueGraphRunner dialogueGraphRunner;
     private Coroutine typingCoroutine;
     private void Awake()
@@ -38,12 +39,13 @@ public class DialogView : MonoBehaviour
     }
     public void CloseDialogBox()
     {
-        this.dialogBox.SetActive(false);
         TimeManager.TimeResume();
+        this.dialogBox.SetActive(false);
     }
     #region ButtonChoice
     public void ShowChoices(List<DialogueChoiceData> choiceList)
     {
+        this.buttonNextDialog.interactable = !this.dialogueGraphRunner.IsWaitingForChoice;
         int count = choiceList != null ? choiceList.Count : 0;
         int limit = Mathf.Min(count, this.choices.Length);
         for (int i = 0; i < this.choices.Length; i++)

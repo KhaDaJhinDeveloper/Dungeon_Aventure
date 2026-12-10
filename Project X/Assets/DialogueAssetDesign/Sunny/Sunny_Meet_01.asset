@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da352c713e326c6458bef3f573dd35e1, type: 3}
+  m_Name: Sunny_Meet_01
+  m_EditorClassIdentifier: 
+  graphID: Sunny_meet_01
+  entryNodeGuid: 9d0d33cd-863f-4b04-8443-7688a8f6052e
+  nodes:
+  - nodeGuid: 9d0d33cd-863f-4b04-8443-7688a8f6052e
+    speakerName: Sunny
+    characterSprite: {fileID: 440099353, guid: 1d737e6ffb336cb4a9126a43f437c586, type: 3}
+    dialogueText: What do you need help with?
+    position: {x: 60, y: 250.40001}
+    isEntryNode: 1
+    endDialogueHere: 1
+    requiredFlag: {fileID: 11400000, guid: 81013bfad9db79245aaaa75cbffd0d63, type: 2}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 
+    fallbackNodeGuid: 27bbb09d-05e0-4d79-bd4f-ccc792595cc6
+    choices:
+    - portGuid: f53d46db-5e27-4d91-9171-3ec0a5e9766c
+      choiceText: Shop
+      targetNodeGuid: 
+      fallbackNodeGuid: 
+      requiredFlag: {fileID: 0}
+      setFlag: {fileID: 0}
+      choiceEvent: {fileID: 11400000, guid: 696a84c5e57f80e41914e52fc917f8e5, type: 2}
+  - nodeGuid: 119050e2-a8b6-488c-a396-424ca32389ae
+    speakerName: Sunny
+    characterSprite: {fileID: 440099353, guid: 1d737e6ffb336cb4a9126a43f437c586, type: 3}
+    dialogueText: "In such a dark, filthy place\u2014is someone actually fumbling
+      around, trying to find a way out?"
+    position: {x: 1172.8, y: 285.6}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: e11c677f-f20f-46df-b3cb-5fc3eb54e11a
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: 27bbb09d-05e0-4d79-bd4f-ccc792595cc6
+    speakerName: Sunny
+    characterSprite: {fileID: 440099353, guid: 1d737e6ffb336cb4a9126a43f437c586, type: 3}
+    dialogueText: 'Oh, look what we have here. '
+    position: {x: 735.2, y: 169.59999}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 11400000, guid: 81013bfad9db79245aaaa75cbffd0d63, type: 2}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 119050e2-a8b6-488c-a396-424ca32389ae
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: 9d8e28b6-196e-480d-8c04-d2933d693429
+    speakerName: Sunny
+    characterSprite: {fileID: 440099353, guid: 1d737e6ffb336cb4a9126a43f437c586, type: 3}
+    dialogueText: "I have a few items for sale\u2014nothing magical, mind you, but
+      they might prove useful for some of your tasks. Also, feel free to ask me anything
+      you\u2019d like to know about this place; you might find that I possess more
+      knowledge than you\u2019d expect\u2014HAHAHA!"
+    position: {x: 2676, y: 224}
+    isEntryNode: 0
+    endDialogueHere: 1
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 11400000, guid: 81013bfad9db79245aaaa75cbffd0d63, type: 2}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: e11c677f-f20f-46df-b3cb-5fc3eb54e11a
+    speakerName: Sunny
+    characterSprite: {fileID: 440099353, guid: 1d737e6ffb336cb4a9126a43f437c586, type: 3}
+    dialogueText: "Hello there, youngster. I\u2019m Sunny\u2014an old fox in the
+      twilight of his life, searching for a place to die. After an unexpectedly long
+      slumber, I awoke in this dark, gloomy spot; I suppose this must be the place
+      I was looking for, though I must admit, I\u2019m a bit disappointed."
+    position: {x: 1580, y: 352}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 79a74b26-37f3-455f-82bf-57a5740287de
+    fallbackNodeGuid: 
+    choices: []
+  - nodeGuid: 79a74b26-37f3-455f-82bf-57a5740287de
+    speakerName: Sunny
+    characterSprite: {fileID: 440099353, guid: 1d737e6ffb336cb4a9126a43f437c586, type: 3}
+    dialogueText: "But seeing you groping about down here, I recognize your desire
+      to live; so, I shall help you find your way out of this darkness\u2014perhaps
+      this will be the final act of my life, allowing me to depart in peace."
+    position: {x: 1904, y: 133.59999}
+    isEntryNode: 0
+    endDialogueHere: 0
+    requiredFlag: {fileID: 0}
+    setFlag: {fileID: 0}
+    lineEvent: {fileID: 0}
+    nextNodeGuid: 9d8e28b6-196e-480d-8c04-d2933d693429
+    fallbackNodeGuid: 
+    choices: []
+  groups:
+  - groupGuid: b3cc027c-b986-45f7-a4de-4e00c5535980
+    title: First Meet( Not loop)
+    position: {x: 709.6, y: 52}
+    isCollapsed: 0
+    nodeGuids:
+    - 27bbb09d-05e0-4d79-bd4f-ccc792595cc6
+    - 119050e2-a8b6-488c-a396-424ca32389ae
+    - 9d8e28b6-196e-480d-8c04-d2933d693429
+    - 79a74b26-37f3-455f-82bf-57a5740287de
+    - e11c677f-f20f-46df-b3cb-5fc3eb54e11a

@@ -38,20 +38,20 @@ public static class DialogueSaveLoadUtility
             }
 
             // 1. Kiểm tra kết nối từ cổng Next mặc định (chỉ dùng khi không có Choices)
-            if (nodeView.ChoicePorts.Count == 0 && nodeView.OutputPort != null && nodeView.OutputPort.connected)
+            if (nodeView.ChoicePorts.Count == 0 && nodeView.OutputPort != null)
             {
-                var edge = edges.FirstOrDefault(e => e.output == nodeView.OutputPort);
-                if (edge != null && edge.input.node is DialogueNodeView targetNode)
+                var edge = edges.FirstOrDefault(e => DialogueGroupView.GetOriginalOutputPort(e) == nodeView.OutputPort);
+                if (edge != null && DialogueGroupView.GetOriginalInputPort(edge)?.node is DialogueNodeView targetNode)
                 {
                     data.nextNodeGuid = targetNode.GUID;
                 }
             }
 
             // Kiểm tra kết nối từ cổng Fallback (Else - khi thiếu cờ)
-            if (nodeView.FallbackPort != null && nodeView.FallbackPort.connected)
+            if (nodeView.FallbackPort != null)
             {
-                var edge = edges.FirstOrDefault(e => e.output == nodeView.FallbackPort);
-                if (edge != null && edge.input.node is DialogueNodeView targetNode)
+                var edge = edges.FirstOrDefault(e => DialogueGroupView.GetOriginalOutputPort(e) == nodeView.FallbackPort);
+                if (edge != null && DialogueGroupView.GetOriginalInputPort(edge)?.node is DialogueNodeView targetNode)
                 {
                     data.fallbackNodeGuid = targetNode.GUID;
                 }
@@ -69,19 +69,19 @@ public static class DialogueSaveLoadUtility
                     choiceEvent = choiceEntry.Data.choiceEvent
                 };
 
-                if (choiceEntry.Port.connected)
+                if (choiceEntry.Port != null)
                 {
-                    var edge = edges.FirstOrDefault(e => e.output == choiceEntry.Port);
-                    if (edge != null && edge.input.node is DialogueNodeView targetNode)
+                    var edge = edges.FirstOrDefault(e => DialogueGroupView.GetOriginalOutputPort(e) == choiceEntry.Port);
+                    if (edge != null && DialogueGroupView.GetOriginalInputPort(edge)?.node is DialogueNodeView targetNode)
                     {
                         choiceData.targetNodeGuid = targetNode.GUID;
                     }
                 }
 
-                if (choiceEntry.Data.requiredFlag != null && choiceEntry.FallbackPort != null && choiceEntry.FallbackPort.connected)
+                if (choiceEntry.Data.requiredFlag != null && choiceEntry.FallbackPort != null)
                 {
-                    var fallbackEdge = edges.FirstOrDefault(e => e.output == choiceEntry.FallbackPort);
-                    if (fallbackEdge != null && fallbackEdge.input.node is DialogueNodeView fallbackNode)
+                    var fallbackEdge = edges.FirstOrDefault(e => DialogueGroupView.GetOriginalOutputPort(e) == choiceEntry.FallbackPort);
+                    if (fallbackEdge != null && DialogueGroupView.GetOriginalInputPort(fallbackEdge)?.node is DialogueNodeView fallbackNode)
                     {
                         choiceData.fallbackNodeGuid = fallbackNode.GUID;
                     }
@@ -91,6 +91,27 @@ public static class DialogueSaveLoadUtility
             }
 
             targetGraph.nodes.Add(data);
+        }
+
+        // 3. Lưu danh sách các Group
+        if (targetGraph.groups == null)
+            targetGraph.groups = new List<DialogueGroupData>();
+        targetGraph.groups.Clear();
+
+        var groupViews = graphView.graphElements.ToList().OfType<DialogueGroupView>().ToList();
+        foreach (var groupView in groupViews)
+        {
+            DialogueGroupData groupData = new DialogueGroupData
+            {
+                groupGuid = groupView.GUID,
+                title = groupView.title,
+                position = groupView.GetPosition().position,
+                isCollapsed = groupView.IsCollapsed,
+                nodeGuids = groupView.GetAllGroupedNodes()
+                    .Select(n => n.GUID)
+                    .ToList()
+            };
+            targetGraph.groups.Add(groupData);
         }
 
         EditorUtility.SetDirty(targetGraph);
@@ -188,6 +209,27 @@ public static class DialogueSaveLoadUtility
                         }
                     }
                 }
+            }
+        }
+
+        // 3. Khôi phục các Group và trạng thái thu gọn
+        if (targetGraph.groups != null)
+        {
+            foreach (var groupData in targetGraph.groups)
+            {
+                List<DialogueNodeView> groupedNodes = new List<DialogueNodeView>();
+                if (groupData.nodeGuids != null)
+                {
+                    foreach (var nodeGuid in groupData.nodeGuids)
+                    {
+                        if (!string.IsNullOrEmpty(nodeGuid) && nodeMap.ContainsKey(nodeGuid))
+                        {
+                            groupedNodes.Add(nodeMap[nodeGuid]);
+                        }
+                    }
+                }
+
+                graphView.CreateGroup(groupData.title, groupData.position, groupedNodes, groupData.groupGuid, groupData.isCollapsed);
             }
         }
     }

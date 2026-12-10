@@ -102,7 +102,7 @@ public class DialogueGraphEditorWindow : EditorWindow
             DialogueSaveLoadUtility.SaveGraph(currentGraph, graphView);
         })
         {
-            text = "💾 Save Graph"
+            text = "Save Graph"
         };
         toolbar.Add(saveBtn);
 
@@ -117,7 +117,7 @@ public class DialogueGraphEditorWindow : EditorWindow
             DialogueSaveLoadUtility.LoadGraph(currentGraph, graphView);
         })
         {
-            text = "🔄 Reload"
+            text = "Reload"
         };
         toolbar.Add(loadBtn);
 
@@ -127,7 +127,7 @@ public class DialogueGraphEditorWindow : EditorWindow
             graphView.CreateNewDialogueNode(new Vector2(200, 200));
         })
         {
-            text = "➕ Add Node"
+            text = "+ Add Node"
         };
         toolbar.Add(createNodeBtn);
 
@@ -137,7 +137,7 @@ public class DialogueGraphEditorWindow : EditorWindow
             graphView.CreateDialogueNode("Start", "Start conversation", new Vector2(50, 200), true);
         })
         {
-            text = "★ Add Entry Node"
+            text = "* Add Entry Node"
         };
         toolbar.Add(createEntryBtn);
 
@@ -147,11 +147,21 @@ public class DialogueGraphEditorWindow : EditorWindow
             graphView.AutoLayoutTree();
         })
         {
-            text = "🌲 Auto Layout Tree"
+            text = "Auto Layout Tree"
         };
         toolbar.Add(autoLayoutBtn);
 
-        // 7. Nút Clear
+        // 7. Nút Group Selected Nodes
+        Button groupBtn = new Button(() =>
+        {
+            graphView.GroupSelectedNodes();
+        })
+        {
+            text = "Group Selected"
+        };
+        toolbar.Add(groupBtn);
+
+        // 8. Nút Clear
         Button clearBtn = new Button(() =>
         {
             if (EditorUtility.DisplayDialog("Xác nhận", "Bạn có chắc chắn muốn xóa sạch các node trên màn hình hiện tại không?", "Xóa", "Hủy"))
@@ -160,7 +170,7 @@ public class DialogueGraphEditorWindow : EditorWindow
             }
         })
         {
-            text = "🗑 Clear"
+            text = "Clear"
         };
         toolbar.Add(clearBtn);
 

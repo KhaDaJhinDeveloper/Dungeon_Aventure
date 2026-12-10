@@ -2938,6 +2938,7 @@ MonoBehaviour:
   - {fileID: 7393861363019243060}
   - {fileID: 6042631917379889042}
   - {fileID: 6143828064502393631}
+  buttonNextDialog: {fileID: 2272826738612218660}
 --- !u!1 &6701736984647839966
 GameObject:
   m_ObjectHideFlags: 0
@@ -3992,7 +3993,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 160, y: 160}
+  m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1599666927575156143
 CanvasRenderer:
@@ -4022,7 +4023,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4306082730251168000, guid: cf76e21cbe7680a4c8d0c2a1df56f660, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
